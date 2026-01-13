@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Check your Bichi Eng. Level</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        .game-box {
+            max-width: 500px;
+            margin: auto;
+            background: #1f1f1f;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+        }
+        .yes { background: green; color: white; }
+        .no { background: red; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="game-box">
+    <h1>Check your Bichi Eng. Level</h1>
+    <h3 id="question"></h3>
+
+    <button class="yes" onclick="answer(true)">হ্যাঁ</button>
+    <button class="no" onclick="answer(false)">না</button>
+
+    <h2 id="result"></h2>
+</div>
+
+<script>
+const questions = [
+    "আপনি কি মনে করেন ১০ম গ্রেড থেকে ৯ম গ্রেড বেশি সম্মানের?",
+    "আপনার কি মনে হয় ৯ম গ্রেডের যোগ্য হয়েও ১০ম গ্রেডে চাকরি করা দরকার?",
+    "আপনি কি মনে করেন গবেষণা নিয়ে পড়েও মাঠপর্যায়ের কর্মী হিসেবে কাজ করা বেশি সম্মানের?",
+    "লিপু কে কি সুস্থ মনে হয়?",
+    "কারিগরি ছাত্র আন্দোলনের দাবির সাথে একমত?",
+    "বিএসসি দের দাবিগুলো কি সঠিক?"
+];
+
+let current = 0;
+let score = 0;
+
+document.getElementById("question").innerText = questions[current];
+
+function answer(isYes) {
+    if (isYes) score++;
+
+    current++;
+    if (current < questions.length) {
+        document.getElementById("question").innerText = questions[current];
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    let level = "";
+    if (score <= 1) level = "😇 Low Bichi Eng.";
+    else if (score <= 3) level = "😐 Medium Bichi Eng.";
+    else if (score <= 5) level = "😎 High Bichi Eng.";
+    else level = "🔥 Ultra Pro Bichi Eng.";
+
+    document.querySelector(".game-box").innerHTML =
+        `<h1>Result</h1>
+         <h2>Your Score: ${score}/${questions.length}</h2>
+         <h2>${level}</h2>
+         <button onclick="location.reload()">Play Again</button>`;
+}
+</script>
+
+</body>
+</html>
